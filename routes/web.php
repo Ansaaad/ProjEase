@@ -1,5 +1,6 @@
 <?php
-
+	use Illuminate\Support\Facades\Storage;
+	use Illuminate\Support\Facades\File;
 use App\Http\Controllers\GoogleController;
 use App\Models\Mcq;
 use Illuminate\Http\Request;
@@ -170,7 +171,16 @@ Route::post('/login', [LoginController::class, 'login'])->middleware('redirectIf
 
 
 
+Route::get('/report-format', function () {
+    // Grab an array of all files in storage/app/public/report-formats
+    $files = Storage::disk('public')->files('report-formats');
 
+    // Pass the filenames to the view
+    return view('report-format', compact('files'));
+})->name('report.format');
+
+
+Route::get('/projects/{project}/report', [ProjectController::class, 'viewReport'])->name('projects.report.view');
 
 
 
